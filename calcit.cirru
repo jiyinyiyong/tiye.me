@@ -534,7 +534,9 @@
           :schema $ quote $ Fn reel.typed/Control (-> Unit) (:features :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (non-nil? build-errors) (tip! |error build-errors)
+            if
+              not $ js-nullish? build-errors
+              tip! |error build-errors
               do (clear-cache!) (remove-watch! *reel :changes)
                 add-watch! *reel :changes $ fn (r p) (render-app!)
                 reset! *reel $ typed-reel/refresh updater @*reel schema/store
@@ -635,9 +637,13 @@
           :examples $ []
           :schema $ quote $ Fn Tag
             -> $ Option Page
+        'literal-file-path? $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn literal-file-path? (file) (string? file)
+          :examples $ []
+          :schema $ quote $ Fn T (-> Bool) (:generics T) (:open :reflect)
         'load-as-code $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro load-as-code (file)
-            if (string? file)
+            if (literal-file-path? file)
               quasiquote $ parse-cirru-edn-as
                 ~ $ read-file file
                 Map Tag app.schema/Page

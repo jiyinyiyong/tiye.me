@@ -39,11 +39,11 @@
             let
                 element $ js-cast raw 'app.browser/Element
                 style $ .-style element
-              set! (.-scale style) |0.6
+              calcit.js/set! (.-scale style) |0.6
               host/set-timeout!
                 fn ()
                   hint-fn $ Fn (-> Unit) (:features :js-ffi)
-                  set! (.-scale style) |1
+                  calcit.js/set! (.-scale style) |1
                   , &unit
                 , 0
             , &unit
@@ -51,7 +51,7 @@
           :schema $ quote $ Fn respo.dom/DomElement (-> Unit) (:features :js-ffi)
         'card-width $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn card-width ()
-            if (exists? js/window)
+            if (calcit.js/exists? js/window)
               &min 480 $ - (host/viewport-width) 24
               , 480
           :examples $ []
@@ -77,13 +77,13 @@
             let
                 element $ js-cast raw 'app.browser/Element
                 style $ .-style element
-              set! (.-opacity style) |0.1
-              set! (.-transform style) "|scale(0.6) translate(-80px,0px)"
+              calcit.js/set! (.-opacity style) |0.1
+              calcit.js/set! (.-transform style) "|scale(0.6) translate(-80px,0px)"
               host/set-timeout!
                 fn ()
                   hint-fn $ Fn (-> Unit) (:features :js-ffi)
-                  set! (.-opacity style) |1
-                  set! (.-transform style) "|scale(1) translate(0,0)"
+                  calcit.js/set! (.-opacity style) |1
+                  calcit.js/set! (.-transform style) "|scale(1) translate(0,0)"
                   , &unit
                 , 0
               host/set-timeout!
@@ -109,9 +109,9 @@
               host/set-timeout!
                 fn ()
                   hint-fn $ Fn (-> Unit) (:features :js-ffi)
-                  set! (.-opacity style) |0.01
-                  set! (.-transform style) "|scale(0.8) translate(-24px,0)"
-                  set! (.-width style) |0
+                  calcit.js/set! (.-opacity style) |0.01
+                  calcit.js/set! (.-transform style) "|scale(0.8) translate(-24px,0)"
+                  calcit.js/set! (.-width style) |0
                   , &unit
                 , 10
               host/set-timeout!
@@ -499,7 +499,7 @@
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             println "|Running mode:" $ if config/dev? |dev |release
-            if config/dev? $ load-console-formatter!
+            if config/dev? $ calcit.js/load-console-formatter!
             render-app!
             add-watch! *reel :changes $ fn (r p) (render-app!)
             listen-devtools! |k on-control!

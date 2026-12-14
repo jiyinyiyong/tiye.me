@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
-import { invoke_method } from "@calcit/procs";
+import { invoke_method, map_$q_ } from "@calcit/procs";
 
 globalThis.window = { innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1, location: { host: "localhost" } };
+if (typeof globalThis.navigator === "undefined") {
+  globalThis.navigator = {};
+}
 
 const core = await import("../js-out/calcit.core.mjs");
 const { comp_container, comp_card, event_has_close_all_$q_ } = await import("../js-out/app.comp.container.mjs");
@@ -14,13 +17,18 @@ const renderComponent = (build) => with_memo_frame(() => make_string(build()));
 const { event__GT_edn } = await import("../js-out/respo.util.format.mjs");
 const tag = core.to_tag;
 const map = core._$n__$M_;
-const unwrap = (value) => invoke_method("unwrap", value);
-const read = (value, key) => unwrap(core.get(value, tag(key)));
+const toArray = (value) => (Array.isArray(value) ? value : core.listToArray(value));
+const read = (value, key) => {
+  if (value && typeof value === "object" && "__struct" in value) {
+    return value[key];
+  }
+  return invoke_method("unwrap", core.get(value, tag(key)));
+};
 const none = () => core._PCT__$o__$o_(core.Option, tag("none"));
 const some = (value) => core._PCT__$o__$o_(core.Option, tag("some"), value);
 const noop = () => {};
 const { _$s_style_list_in_nodejs } = await import("../js-out/respo.css.mjs");
-const styles = core.listToArray(core.deref(_$s_style_list_in_nodejs));
+const styles = toArray(core.deref(_$s_style_list_in_nodejs));
 const containerCss = styles.find((css) => css.includes(".style-container__app_comp_container"));
 assert(containerCss, "container CSS should be generated");
 assert.match(containerCss, /font-family:Buda,Hind/);
@@ -28,10 +36,10 @@ assert(!containerCss.includes("%::"), "Option values must not leak into CSS decl
 
 
 // The original test passed an empty map and never loaded any card content.
-assert(core.map_$q_(site_map), "site-map must contain evaluated data, not Cirru syntax");
+assert(site_map instanceof Map || map_$q_(site_map), "site-map must contain evaluated data, not Cirru syntax");
 let reel = new_reel(initialStore);
 let sequence = 0;
-const route = () => core.listToArray(read(read(reel, "store"), "router")).map((key) => core.to_string(key));
+const route = () => toArray(read(read(reel, "store"), "router")).map((key) => core.to_string(key));
 const dispatch = (name, ...args) => {
   const action = core._PCT__$o__$o_(Action, tag(name), ...args);
   reel = record_op(updater, reel, action, `test-${++sequence}`, sequence);
@@ -54,7 +62,7 @@ dispatch("reduce-page");
 dispatch("reduce-page");
 assert.deepEqual(route(), []);
 
-const pages = core.listToArray(invoke_method("to-list", core.keys(site_map)));
+const pages = site_map instanceof Map ? Array.from(site_map.keys()) : toArray(invoke_method("to-list", core.keys(site_map)));
 for (const key of pages) {
   const html = renderComponent(() => comp_card(0, key, noop, noop));
   assert(html.length > 0, `Page ${core.to_string(key)} should render`);

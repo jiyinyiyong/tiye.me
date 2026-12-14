@@ -196,8 +196,9 @@
                               :cursor :pointer
                             fn (e d!)
                               hint-fn $ Fn respo.schema/RespoEvent
-                                Fn app.schema/Action $ -> Unit
+                                Fn app.schema/Action (-> Unit) (:features :io :state)
                                 -> Unit
+                                :features :io :state
                               on-close idx (event-has-close-all? e) d!
                         <> title-text $ {} (:font-family ui/font-fancy) (:font-size |14px) (:font-weight |300)
                           :color $ hsl 0 0 60
@@ -225,8 +226,9 @@
               Fn app.schema/Action $ -> Unit
               -> Unit
             Fn Number Bool
-              Fn app.schema/Action $ -> Unit
+              Fn app.schema/Action (-> Unit) (:features :io :state)
               -> Unit
+              :features :io :state
             -> Component
         'comp-cards $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-cards (router on-open on-close)
@@ -249,8 +251,9 @@
               Fn app.schema/Action $ -> Unit
               -> Unit
             Fn Number Bool
-              Fn app.schema/Action $ -> Unit
+              Fn app.schema/Action (-> Unit) (:features :io :state)
               -> Unit
+              :features :io :state
             -> Component
         'comp-container $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-container (reel on-control!)
@@ -265,8 +268,9 @@
                   d! $ app.schema/Action :push-page idx x
                 close-tab $ fn (idx all? d!)
                   hint-fn $ Fn Number Bool
-                    Fn app.schema/Action $ -> Unit
+                    Fn app.schema/Action (-> Unit) (:features :io :state)
                     -> Unit
+                    :features :io :state
                   d! $ app.schema/Action :close-page all? idx
               div ({})
                 div
@@ -536,12 +540,14 @@
           :code $ quote $ defn reload! ()
             if
               not $ js-nullish? build-errors
-              tip! |error build-errors
+              (js-cast tip! (Fn String JsObject (-> Unit) (:features :io :js-ffi)))
+                , |error build-errors
               do (clear-cache!) (remove-watch! *reel :changes)
                 add-watch! *reel :changes $ fn (r p) (render-app!)
                 reset! *reel $ typed-reel/refresh updater @*reel schema/store
                 println "|Code updated."
-                tip! |ok~ |Ok
+                (js-cast tip! (Fn String String (-> Unit) (:features :io :js-ffi)))
+                  , |ok~ |Ok
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)

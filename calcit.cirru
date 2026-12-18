@@ -42,7 +42,6 @@
               calcit.js/set! (.-scale style) |0.6
               host/set-timeout!
                 fn ()
-                  hint-fn $ Fn (-> Unit) (:features :js-ffi)
                   calcit.js/set! (.-scale style) |1
                   , &unit
                 , 0
@@ -81,14 +80,12 @@
               calcit.js/set! (.-transform style) "|scale(0.6) translate(-80px,0px)"
               host/set-timeout!
                 fn ()
-                  hint-fn $ Fn (-> Unit) (:features :js-ffi)
                   calcit.js/set! (.-opacity style) |1
                   calcit.js/set! (.-transform style) "|scale(1) translate(0,0)"
                   , &unit
                 , 0
               host/set-timeout!
                 fn ()
-                  hint-fn $ Fn (-> Unit) (:features :js-ffi)
                   let
                       corner $ .query-selector element |.right-corner
                     when (js-present? corner)
@@ -108,16 +105,13 @@
               when (js-present? parent) (.append-child! parent clone)
               host/set-timeout!
                 fn ()
-                  hint-fn $ Fn (-> Unit) (:features :js-ffi)
                   calcit.js/set! (.-opacity style) |0.01
                   calcit.js/set! (.-transform style) "|scale(0.8) translate(-24px,0)"
                   calcit.js/set! (.-width style) |0
                   , &unit
                 , 10
               host/set-timeout!
-                fn ()
-                  hint-fn $ Fn (-> Unit) (:features :js-ffi)
-                  .remove! clone
+                fn () $ .remove! clone
                 , 300
             , &unit
           :examples $ []
@@ -145,7 +139,7 @@
                   div
                     {} (:class-name css-avatar)
                       :on-click $ fn (e d!)
-                        hint-fn $ Fn respo.schema/RespoEvent
+                        fn-type $ Fn respo.schema/RespoEvent
                           Fn app.schema/Action $ -> Unit
                           -> Unit
                         on-home None :home d!
@@ -195,7 +189,7 @@
                               :font-size 20
                               :cursor :pointer
                             fn (e d!)
-                              hint-fn $ Fn respo.schema/RespoEvent
+                              fn-type $ Fn respo.schema/RespoEvent
                                 Fn app.schema/Action (-> Unit) (:features :io :state)
                                 -> Unit
                                 :features :io :state
@@ -212,11 +206,7 @@
                           concat
                             [] $ keyed-component :top $ space-y 48
                             map-indexed directives $ fn (content-index directive)
-                              hint-fn $ Fn Number app.schema/Content $ -> respo.schema/ChildPair
                               keyed-element content-index $ render-content directive $ fn (key d!)
-                                hint-fn $ Fn Tag
-                                  Fn app.schema/Action $ -> Unit
-                                  -> Unit
                                 on-open (Some idx) key d!
                             [] $ keyed-component :bottom $ space-y 120
               , |comp-card
@@ -243,7 +233,6 @@
                   :transition-property |width
                   :pointer-events |auto
               map-indexed router $ fn (idx key)
-                hint-fn $ Fn Number Tag $ -> respo.schema/ChildPair
                 keyed-component key $ comp-card idx key on-open on-close
           :examples $ []
           :schema $ quote $ Fn (List Tag)
@@ -262,12 +251,12 @@
                 states $ :states store
                 router $ :router store
                 push-tab $ fn (idx x d!)
-                  hint-fn $ Fn (Option Number) Tag
+                  fn-type $ Fn (Option Number) Tag
                     Fn app.schema/Action $ -> Unit
                     -> Unit
                   d! $ app.schema/Action :push-page idx x
                 close-tab $ fn (idx all? d!)
-                  hint-fn $ Fn Number Bool
+                  fn-type $ Fn Number Bool
                     Fn app.schema/Action (-> Unit) (:features :io :state)
                     -> Unit
                     :features :io :state
@@ -289,7 +278,7 @@
                     , None
           :examples $ []
           :schema $ quote $ Fn (reel.typed/State app.schema/Action app.schema/Store)
-            Fn reel.typed/Control $ -> Unit
+            Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> Component
             :features :state
         'comp-empty $ %{} 'CodeEntry (:doc |)
@@ -402,15 +391,13 @@
                 div
                   {} $ :style $ {} (:margin "|8px 0px")
                   , & $ -> links $ map
-                    fn (xs)
-                      hint-fn $ Fn app.schema/Content $ -> respo.schema/Element
-                      render-content xs on-open
+                    fn (xs) (render-content xs on-open)
               (:route target title)
                 div
                   {} (:class-name |hover-scale)
                     :style $ {} (:display |inline-block) (:min-width |40px) (:border "|1px solid #ddf") (:padding "|0 8px") (:margin-right |8px) (:margin-bottom |8px) (:cursor |pointer)
                     :on-click $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn app.schema/Action $ -> Unit
                         -> Unit
                       on-open target d!
@@ -497,7 +484,7 @@
           :code $ quote $ defn dispatch! (op)
             when config/dev? $ println |Dispatch: op
             reset! *reel $ next-reel op
-            , &unit
+            render-app!
           :examples $ []
           :schema $ quote $ Fn schema/Action (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
@@ -505,7 +492,6 @@
             println "|Running mode:" $ if config/dev? |dev |release
             if config/dev? $ calcit.js/load-console-formatter!
             render-app!
-            add-watch! *reel :changes $ fn (r p) (render-app!)
             listen-devtools! |k on-control!
             host/add-event-listener! |keydown $ fn (event)
               when (browser/escape? event)
@@ -533,18 +519,18 @@
         'on-control! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn on-control! (control)
             reset! *reel $ next-reel control
-            , &unit
+            render-app!
           :examples $ []
-          :schema $ quote $ Fn reel.typed/Control (-> Unit) (:features :js-ffi :state)
+          :schema $ quote $ Fn reel.typed/Control (-> Unit) (:features :io :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if
               not $ js-nullish? build-errors
               (js-cast tip! (Fn String JsObject (-> Unit) (:features :io :js-ffi)))
                 , |error build-errors
-              do (clear-cache!) (remove-watch! *reel :changes)
-                add-watch! *reel :changes $ fn (r p) (render-app!)
+              do (clear-cache!)
                 reset! *reel $ typed-reel/refresh updater @*reel schema/store
+                render-app!
                 println "|Code updated."
                 (js-cast tip! (Fn String String (-> Unit) (:features :io :js-ffi)))
                   , |ok~ |Ok
@@ -650,14 +636,11 @@
         'load-as-code $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro load-as-code (file)
             if (literal-file-path? file)
-              quasiquote $ parse-cirru-edn-as
-                ~ $ read-file file
-                Map Tag app.schema/Page
+              quasiquote $ .unwrap $ try-parse-cirru-edn-as (include-text ~file) (Map Tag app.schema/Page)
               raise |Expected-a-literal-file-path
           :examples $ []
           :schema $ quote $ Macro Syntax
             -> $ Expr $ Map Tag Page
-            :capabilities :fs-read
         'site-map $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def site-map (load-as-code |data/meta.cirru)
           :examples $ []

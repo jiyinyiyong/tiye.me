@@ -1,7 +1,19 @@
 import assert from "node:assert/strict";
 import { invoke_method, map_$q_ } from "@calcit/procs";
 
-globalThis.window = { innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1, location: { host: "localhost" } };
+globalThis.window = {
+  innerWidth: 1280,
+  innerHeight: 800,
+  devicePixelRatio: 1,
+  document: {},
+  onbeforeunload: null,
+  location: { host: "localhost" },
+  addEventListener: () => {},
+  matchMedia: () => ({ matches: false }),
+  open: () => null,
+  postMessage: () => {},
+  removeEventListener: () => {},
+};
 if (typeof globalThis.navigator === "undefined") {
   globalThis.navigator = {};
 }

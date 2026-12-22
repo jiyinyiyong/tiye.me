@@ -3,14 +3,13 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/ |reel.calcit/ |respo-feather.calcit/ |js-ffi/
       :type-slots $ {} $ :dispatch-op 'app.schema/Action
   :files $ {}
     'app.browser $ %{} 'FileEntry
       :defs $ {}
-        'Element $ %{} 'CodeEntry (:doc |)
+        'Element $ %{} 'CodeEntry
           :code $ quote $ deftrait Element (:style 'app.browser/Style)
             :parent-element $ JsNullish app.browser/Element
             .clone-node $ Fn app.browser/Element Bool $ -> app.browser/Element
@@ -18,23 +17,20 @@
             .query-selector $ Fn app.browser/Element String $ -> (JsNullish app.browser/Element)
             .scroll-into-view $ Fn app.browser/Element JsObject $ -> Unit
             .remove! $ Fn app.browser/Element $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object)
             :names $ {} (:append-child! |appendChild) (:clone-node |cloneNode) (:parent-element |parentElement) (:query-selector |querySelector) (:remove! |remove) (:scroll-into-view |scrollIntoView)
           :schema $ quote Trait
-        'Navigator $ %{} 'CodeEntry (:doc |)
+        'Navigator $ %{} 'CodeEntry
           :code $ quote $ deftrait Navigator
             :gpu $ JsNullish JsObject
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object)
           :schema $ quote Trait
-        'Style $ %{} 'CodeEntry (:doc |)
+        'Style $ %{} 'CodeEntry
           :code $ quote $ deftrait Style (:scale 'String) (:opacity 'String) (:transform 'String) (:width 'String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object)
             :writable $ #{} :opacity :scale :transform :width
           :schema $ quote Trait
-        'bump! $ %{} 'CodeEntry (:doc |)
+        'bump! $ %{} 'CodeEntry
           :code $ quote $ defn bump! (raw)
             let
                 element $ js-cast raw 'app.browser/Element
@@ -46,32 +42,28 @@
                   , &unit
                 , 0
             , &unit
-          :examples $ []
           :schema $ quote $ Fn respo.dom/DomElement (-> Unit) (:features :js-ffi)
-        'card-width $ %{} 'CodeEntry (:doc |)
+        'card-width $ %{} 'CodeEntry
           :code $ quote $ defn card-width ()
             if (calcit.js/exists? js/window)
               &min 480 $ - (host/viewport-width) 24
               , 480
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
-        'close-all? $ %{} 'CodeEntry (:doc |)
+        'close-all? $ %{} 'CodeEntry
           :code $ quote $ defn close-all? (event)
             let
                 raw $ :event event
               or
                 contract/expect-bool "|close-all metaKey" $ contract/object-field "|close-all event" raw |metaKey
                 contract/expect-bool "|close-all ctrlKey" $ contract/object-field "|close-all event" raw |ctrlKey
-          :examples $ []
           :schema $ quote $ Fn respo.schema/RespoEvent (-> Bool) (:features :js-ffi)
-        'escape? $ %{} 'CodeEntry (:doc |)
+        'escape? $ %{} 'CodeEntry
           :code $ quote $ defn escape? (raw)
             let
                 event $ host/keyboard-event-host raw
               = |Escape $ event :key
-          :examples $ []
           :schema $ quote $ Fn host/EventHost (-> Bool) (:features :js-ffi)
-        'fade-in! $ %{} 'CodeEntry (:doc |)
+        'fade-in! $ %{} 'CodeEntry
           :code $ quote $ defn fade-in! (raw)
             let
                 element $ js-cast raw 'app.browser/Element
@@ -93,9 +85,8 @@
                   , &unit
                 , 240
             , &unit
-          :examples $ []
           :schema $ quote $ Fn respo.dom/DomElement (-> Unit) (:features :js-ffi)
-        'fade-out! $ %{} 'CodeEntry (:doc |)
+        'fade-out! $ %{} 'CodeEntry
           :code $ quote $ defn fade-out! (raw)
             let
                 element $ js-cast raw 'app.browser/Element
@@ -114,23 +105,19 @@
                 fn () $ .remove! clone
                 , 300
             , &unit
-          :examples $ []
           :schema $ quote $ Fn respo.dom/DomElement (-> Unit) (:features :js-ffi)
-        'gpu-supported? $ %{} 'CodeEntry (:doc |)
+        'gpu-supported? $ %{} 'CodeEntry
           :code $ quote $ defn gpu-supported? ()
             js-present? $ contract/object-field |navigator js/navigator |gpu
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.browser
-          :require (js-ffi.browser :as host) (js-ffi.contract :as contract)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.browser $ :require (js-ffi.browser :as host) (js-ffi.contract :as contract)
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'card-width $ %{} 'CodeEntry (:doc |)
+        'card-width $ %{} 'CodeEntry
           :code $ quote $ def card-width (browser/card-width)
-          :examples $ []
           :schema $ quote Number
-        'comp-avatar $ %{} 'CodeEntry (:doc |)
+        'comp-avatar $ %{} 'CodeEntry
           :code $ quote $ defn comp-avatar (on-home)
             decorate-defcomp
               Component :name :comp-avatar :effects
@@ -145,13 +132,12 @@
                         on-home None :home d!
                     div $ {} $ :class-name css-avatar-outline
               , |comp-avatar
-          :examples $ []
           :schema $ quote $ Fn
             Fn (Option Number) Tag
               Fn app.schema/Action $ -> Unit
               -> Unit
             -> Component
-        'comp-card $ %{} 'CodeEntry (:doc |)
+        'comp-card $ %{} 'CodeEntry
           :code $ quote $ defn comp-card (idx key on-open on-close)
             decorate-defcomp
               Component :name :comp-card :effects
@@ -210,7 +196,6 @@
                                 on-open (Some idx) key d!
                             [] $ keyed-component :bottom $ space-y 120
               , |comp-card
-          :examples $ []
           :schema $ quote $ Fn Number Tag
             Fn (Option Number) Tag
               Fn app.schema/Action $ -> Unit
@@ -220,7 +205,7 @@
               -> Unit
               :features :io :state
             -> Component
-        'comp-cards $ %{} 'CodeEntry (:doc |)
+        'comp-cards $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-cards (router on-open on-close)
             keyed->
               {} $ :style $ .merge styles/row
@@ -234,7 +219,6 @@
                   :pointer-events |auto
               map-indexed router $ fn (idx key)
                 keyed-component key $ comp-card idx key on-open on-close
-          :examples $ []
           :schema $ quote $ Fn (List Tag)
             Fn (Option Number) Tag
               Fn app.schema/Action $ -> Unit
@@ -244,7 +228,7 @@
               -> Unit
               :features :io :state
             -> Component
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel on-control!)
             let
                 store $ :store reel
@@ -276,12 +260,11 @@
                       {} $ :pointer-events |auto
                       , on-control!
                     , None
-          :examples $ []
           :schema $ quote $ Fn (reel.typed/State app.schema/Action app.schema/Store)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> Component
             :features :state
-        'comp-empty $ %{} 'CodeEntry (:doc |)
+        'comp-empty $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-empty (visible? on-home)
             div
               {} (:class-name css-profile)
@@ -296,13 +279,12 @@
                 {} $ :style $ .merge styles/center
                   {} (:color |white) (:font-size |20px) (:line-height |28px) (:text-shadow "|1px 1px 4px black")
                 <> "|题叶"
-          :examples $ []
           :schema $ quote $ Fn Bool
             Fn (Option Number) Tag
               Fn app.schema/Action $ -> Unit
               -> Unit
             -> Component
-        'css-avatar $ %{} 'CodeEntry (:doc |)
+        'css-avatar $ %{} 'CodeEntry
           :code $ quote $ defstyle css-avatar
             {}
               |$0 $ {} (:background-image "|url(https://cdn.tiye.me/logo/tiye.jpg)") (:background-size "|120px 120px") (:width |120px) (:height |120px) (:border-radius |50%)
@@ -326,57 +308,47 @@
                 {} $ :border-color $ hsl 0 0 100 0.8
               (str "|$0:active ." css-avatar-outline)
                 {} $ :border-width |5px
-          :examples $ []
           :schema $ quote String
-        'css-avatar-outline $ %{} 'CodeEntry (:doc |)
+        'css-avatar-outline $ %{} 'CodeEntry
           :code $ quote $ defstyle css-avatar-outline
             {} $ |$0 $ {} (:position |absolute) (:width |100%) (:height |100%) (:border-radius |50%)
               :border $ str-spaced "|5px solid" $ hsl 0 0 100 0.9
-          :examples $ []
           :schema $ quote String
-        'css-bg $ %{} 'CodeEntry (:doc |)
+        'css-bg $ %{} 'CodeEntry
           :code $ quote $ defstyle css-bg
             {} $ |$0 $ .merge styles/base styles/fullscreen
               {} (:background-image "|url(https://r.tiye.me/tiye/logo/leaf.jpg)") (:background-size |cover) (:background-position |center) (:position |fixed) (:top |0px) (:left |0px) (:width |100%) (:height |100%) (:z-index |-1) (:opacity |0.7) (:filter "|grayscale(0.5)")
-          :examples $ []
           :schema $ quote String
-        'css-card $ %{} 'CodeEntry (:doc |)
+        'css-card $ %{} 'CodeEntry
           :code $ quote $ defstyle css-card
             {} $ |$0 $ .merge styles/column
               {} (:padding |4px) (:box-shadow "|1px 1px 4px black") (:border-radius |2px) (:border "|2px solid white") (:margin-right |4px) (:transition-duration |300ms) (:position |absolute) (:border-radius |6px) (:transform-origin "|-10% 33.3%")
                 :box-shadow $ str "|0 0 10px 4px " $ hsl 200 60 90 0.3
                 :background-color $ hsl 0 0 100 0.96
-          :examples $ []
           :schema $ quote String
-        'css-iframe $ %{} 'CodeEntry (:doc |)
+        'css-iframe $ %{} 'CodeEntry
           :code $ quote $ defstyle css-iframe
             {} $ |$0 $ {} (:width |100%) (:height |100%)
-          :examples $ []
           :schema $ quote String
-        'css-profile $ %{} 'CodeEntry (:doc |)
+        'css-profile $ %{} 'CodeEntry
           :code $ quote $ defstyle css-profile
             {} $ |$0 $ .merge styles/center
               {} (:margin |auto) (:position |fixed) (:top |0px) (:left |0px) (:width |100%) (:height |100%) (:opacity |0.01) (:transition-duration |300ms) (:transform "|translate(12vw,0px)") (:-webkit-tap-highlight-color |transparent) (:transition-delay |120ms) (:animation-name |entering) (:animation-duration |800ms)
-          :examples $ []
           :schema $ quote String
-        'effect-bump $ %{} 'CodeEntry (:doc |)
+        'effect-bump $ %{} 'CodeEntry
           :code $ quote $ defn effect-bump () (effect-on-mount browser/bump!)
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Effect)
-        'effect-fading $ %{} 'CodeEntry (:doc |)
+        'effect-fading $ %{} 'CodeEntry
           :code $ quote $ defn effect-fading ()
             effect-watch ([]) browser/fade-in! $ Some browser/fade-out!
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Effect)
-        'event-has-close-all? $ %{} 'CodeEntry (:doc |)
+        'event-has-close-all? $ %{} 'CodeEntry
           :code $ quote $ defn event-has-close-all? (event) (browser/close-all? event)
-          :examples $ []
           :schema $ quote $ Fn respo.schema/RespoEvent (-> Bool) (:features :js-ffi)
-        'gpu-supported? $ %{} 'CodeEntry (:doc |)
+        'gpu-supported? $ %{} 'CodeEntry
           :code $ quote $ defn gpu-supported? () (browser/gpu-supported?)
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
-        'render-content $ %{} 'CodeEntry (:doc |)
+        'render-content $ %{} 'CodeEntry
           :code $ quote $ defn render-content (directive on-open)
             match directive
               (:title t)
@@ -425,13 +397,12 @@
                 img $ {} (:src src) (:alt alt) (:class-name style-embed-image)
               _ $ div ({})
                 <> $ str "|Unknown kind: " directive
-          :examples $ []
           :schema $ quote $ Fn app.schema/Content
             Fn Tag
               Fn app.schema/Action $ -> Unit
               -> Unit
             -> respo.schema/Element
-        'style-container $ %{} 'CodeEntry (:doc |)
+        'style-container $ %{} 'CodeEntry
           :code $ quote $ defstyle style-container
             {} $ |$0 $ .merge styles/base styles/fullscreen
               {} (:display |flex) (:font-size |20px) (; :backdrop-filter "|blur(2px)") (:padding "|0 12px 0 12vw") (:scroll-behavior |smooth)
@@ -439,55 +410,48 @@
                 ; :background-color $ hsl 180 60 20 0.01
                 :font-family $ str |Buda, ui/default-fonts
                 :pointer-events |none
-          :examples $ []
           :schema $ quote String
-        'style-embed-image $ %{} 'CodeEntry (:doc |)
+        'style-embed-image $ %{} 'CodeEntry
           :code $ quote $ defstyle style-embed-image
             {} $ |& $ {} (:max-width |100%)
-          :examples $ []
           :schema $ quote String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require
-            respo.util.format :refer $ hsl
-            respo-ui.core :as ui
-            respo.core :refer $ defcomp >> <> div button textarea span a keyed-> keyed-element keyed-component create-element img effect-on-mount effect-watch decorate-defcomp
-            respo.comp.space :refer $ space-x space-y
-            reel.comp.reel :refer $ comp-typed-reel
-            app.config :refer $ dev?
-            feather.core :refer $ comp-icon
-            respo.css :refer $ defstyle
-            app.schema :refer $ site-map find-page
-            app.style :as styles
-            app.browser :as browser
-            respo.schema :refer $ Component
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          respo.util.format :refer $ hsl
+          respo-ui.core :as ui
+          respo.core :refer $ defcomp >> <> div button textarea span a keyed-> keyed-element keyed-component create-element img effect-on-mount effect-watch decorate-defcomp
+          respo.comp.space :refer $ space-x space-y
+          reel.comp.reel :refer $ comp-typed-reel
+          app.config :refer $ dev?
+          feather.core :refer $ comp-icon
+          respo.css :refer $ defstyle
+          app.schema :refer $ site-map find-page
+          app.style :as styles
+          app.browser :as browser
+          respo.schema :refer $ Component
     'app.config $ %{} 'FileEntry
       :defs $ {}
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev? true
-          :examples $ []
           :schema $ quote Bool
-        'site $ %{} 'CodeEntry (:doc |)
+        'site $ %{} 'CodeEntry
           :code $ quote $ def site
             {} (:storage |tiye-site) (:dev-ui |http://localhost:8100/main.css) (:release-ui |http://cdn.tiye.me/favored-fonts/main.css) (:cdn-url |http://cdn.tiye.me/tiye-site/) (:cdn-folder |tiye.me:cdn/tiye-site) (:title "|题叶@jiyinyiyong") (:icon |http://cdn.tiye.me/logo/tiye.jpg) (:storage-key |tiye-site) (:upload-folder |tiye.me:repo/tiye/tiye.me/)
-          :examples $ []
           :schema $ quote $ Map Tag String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*reel $ %{} 'CodeEntry (:doc |)
+        '*reel $ %{} 'CodeEntry
           :code $ quote $ defref *reel (typed-reel/new-reel schema/store)
-          :examples $ []
           :schema $ quote $ Ref (reel.typed/State schema/Action schema/Store)
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op)
             when config/dev? $ println |Dispatch: op
             reset! *reel $ next-reel op
             render-app!
-          :examples $ []
           :schema $ quote $ Fn schema/Action (-> Unit) (:features :io :js-ffi :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             println "|Running mode:" $ if config/dev? |dev |release
             if config/dev? $ calcit.js/load-console-formatter!
@@ -498,31 +462,27 @@
                 dispatch! $ app.schema/Action :reduce-page
               , &unit
             println "|App started."
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ defn mount-target ()
             .unwrap $ host/query-selector |.app
-          :examples $ []
           :schema $ quote $ Fn (-> host/DomElementHost) (:features :js-ffi)
-        'next-reel $ %{} 'CodeEntry (:doc |)
+        'next-reel $ %{} 'CodeEntry
           :code $ quote $ defn next-reel (action)
             match action
               (reel.typed/Control command) (typed-reel/apply-control updater @*reel command)
               (app.schema/Action op)
                 typed-reel/record-op updater @*reel op (generate-id!)
                   expect-number |Date.now $ js/Date.now
-          :examples $ []
           :schema $ quote $ Fn schema/ResolvedAction
             -> $ reel.typed/State schema/Action schema/Store
             :features :js-ffi :state
-        'on-control! $ %{} 'CodeEntry (:doc |)
+        'on-control! $ %{} 'CodeEntry
           :code $ quote $ defn on-control! (control)
             reset! *reel $ next-reel control
             render-app!
-          :examples $ []
           :schema $ quote $ Fn reel.typed/Control (-> Unit) (:features :io :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if
               not $ js-nullish? build-errors
@@ -535,34 +495,31 @@
                 (js-cast tip! (Fn String String (-> Unit) (:features :io :js-ffi)))
                   , |ok~ |Ok
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-with!
               respo.ffi.browser/narrow-element $ mount-target
               fn () $ comp-container @*reel $ fn (op) (on-control! op)
               , dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render-with! clear-cache! realize-ssr!
-            app.comp.container :refer $ comp-container
-            app.updater :refer $ updater
-            app.schema :as schema
-            reel.util :refer $ listen-devtools!
-            app.config :as config
-            |bottom-tip :default tip!
-            |./calcit.build-errors :default build-errors
-            reel.typed :as typed-reel
-            js-ffi.contract :refer $ expect-number
-            app.browser :as browser
-            js-ffi.browser :as host
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render-with! clear-cache! realize-ssr!
+          app.comp.container :refer $ comp-container
+          app.updater :refer $ updater
+          app.schema :as schema
+          reel.util :refer $ listen-devtools!
+          app.config :as config
+          |bottom-tip :default tip!
+          |./calcit.build-errors :default build-errors
+          reel.typed :as typed-reel
+          js-ffi.contract :refer $ expect-number
+          app.browser :as browser
+          js-ffi.browser :as host
     'app.page $ %{} 'FileEntry
       :defs $ {} $ 'ssr-processing!
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn ssr-processing! ()
             let
                 reel $ decode-map-as
@@ -574,28 +531,25 @@
                 content $ decode-map-as (fs/readFileSync file |utf8) String
               fs/writeFileSync file $ &str:replace content "|<div class=\"app\"></div>" $ str "|<div class=\"app\" data-ssr=\"true\" >" html-content |</div>
               echo |replaced file
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.page
-          :require
-            respo.render.html :refer $ make-string
-            app.comp.container :refer $ comp-container
-            app.schema :as schema
-            app.config :as config
-            |fs :as fs
-            reel.typed :as typed-reel
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.page $ :require
+          respo.render.html :refer $ make-string
+          app.comp.container :refer $ comp-container
+          app.schema :as schema
+          app.config :as config
+          |fs :as fs
+          reel.typed :as typed-reel
     'app.schema $ %{} 'FileEntry
       :defs $ {}
-        'Action $ %{} 'CodeEntry (:doc |)
+        'Action $ %{} 'CodeEntry
           :code $ quote $ defenum Action
             :push-page (Option Number) Tag
             :close-page Bool Number
             :reduce-page
             :hydrate-storage app.schema/Store
-          :examples $ []
           :schema $ quote EnumDef
-        'Content $ %{} 'CodeEntry (:doc |)
+        'Content $ %{} 'CodeEntry
           :code $ quote $ defenum Content (:title String) (:text String)
             :links $ List app.schema/Content
             :route Tag String
@@ -603,96 +557,79 @@
             :html String
             :xigua String
             :image String String
-          :examples $ []
           :schema $ quote EnumDef
-        'Page $ %{} 'CodeEntry (:doc |)
+        'Page $ %{} 'CodeEntry
           :code $ quote $ defstruct Page (:title String)
             :content $ List app.schema/Content
-          :examples $ []
           :schema $ quote StructDef
-        'ResolvedAction $ %{} 'CodeEntry (:doc |)
+        'ResolvedAction $ %{} 'CodeEntry
           :code $ quote $ defunion ResolvedAction app.schema/Action reel.typed/Control
-          :examples $ []
           :schema $ quote UnionDef
-        'StateValue $ %{} 'CodeEntry (:doc |)
+        'StateValue $ %{} 'CodeEntry
           :code $ quote $ defunion StateValue Bool Number String Tag (List StateValue) (Map respo.schema/CoordKey StateValue)
-          :examples $ []
           :schema $ quote UnionDef
-        'Store $ %{} 'CodeEntry (:doc |)
+        'Store $ %{} 'CodeEntry
           :code $ quote $ defstruct Store
             :router $ List Tag
             :states $ Map respo.schema/CoordKey StateValue
-          :examples $ []
           :schema $ quote StructDef
-        'find-page $ %{} 'CodeEntry (:doc |)
+        'find-page $ %{} 'CodeEntry
           :code $ quote $ defn find-page (key) (get site-map key)
-          :examples $ []
           :schema $ quote $ Fn Tag
             -> $ Option Page
-        'literal-file-path? $ %{} 'CodeEntry (:doc |)
+        'literal-file-path? $ %{} 'CodeEntry
           :code $ quote $ defn literal-file-path? (file) (string? file)
-          :examples $ []
           :schema $ quote $ Fn T (-> Bool) (:generics T) (:open :reflect)
-        'load-as-code $ %{} 'CodeEntry (:doc |)
+        'load-as-code $ %{} 'CodeEntry
           :code $ quote $ defmacro load-as-code (file)
             if (literal-file-path? file)
               quasiquote $ .unwrap $ try-parse-cirru-edn-as (include-text ~file) (Map Tag app.schema/Page)
               raise |Expected-a-literal-file-path
-          :examples $ []
           :schema $ quote $ Macro Syntax
             -> $ Expr $ Map Tag Page
-        'site-map $ %{} 'CodeEntry (:doc |)
+        'site-map $ %{} 'CodeEntry
           :code $ quote $ def site-map (load-as-code |data/meta.cirru)
-          :examples $ []
           :schema $ quote $ Map Tag Page
-        'store $ %{} 'CodeEntry (:doc |)
+        'store $ %{} 'CodeEntry
           :code $ quote $ def store
             Store :router ([]) :states $ {}
-          :examples $ []
           :schema $ quote Store
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
     'app.style $ %{} 'FileEntry
       :defs $ {}
-        'base $ %{} 'CodeEntry (:doc |)
+        'base $ %{} 'CodeEntry
           :code $ quote $ def base
             {} (:line-height |2) (:font-size |14px)
               :font-family "|Hind,Verdana,'Hiragino Sans GB','WenQuanYi Micro Hei','Microsoft Yahei',sans-serif"
               :color "|hsl(0,0%,20%)"
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'center $ %{} 'CodeEntry (:doc |)
+        'center $ %{} 'CodeEntry
           :code $ quote $ def center
             {} (:display |flex) (:flex-direction |column) (:justify-content |center) (:align-items |center)
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'column $ %{} 'CodeEntry (:doc |)
+        'column $ %{} 'CodeEntry
           :code $ quote $ def column
             {} (:display |flex) (:align-items |stretch) (:flex-direction |column)
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'expand $ %{} 'CodeEntry (:doc |)
+        'expand $ %{} 'CodeEntry
           :code $ quote $ def expand
             {} (:flex |1) (:overflow |auto)
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'fullscreen $ %{} 'CodeEntry (:doc |)
+        'fullscreen $ %{} 'CodeEntry
           :code $ quote $ def fullscreen
             {} (:position |absolute) (:left |0px) (:top |0px) (:width |100%) (:height |100%) (:overflow |auto)
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'row $ %{} 'CodeEntry (:doc |)
+        'row $ %{} 'CodeEntry
           :code $ quote $ def row
             {} (:display |flex) (:align-items |stretch) (:flex-direction |row)
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'row-parted $ %{} 'CodeEntry (:doc |)
+        'row-parted $ %{} 'CodeEntry
           :code $ quote $ def row-parted
             {} (:display |flex) (:align-items |center) (:justify-content |space-between) (:flex-direction |row)
-          :examples $ []
           :schema $ quote $ Map Tag String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.style
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.style
     'app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
         %{} 'CodeEntry
@@ -712,8 +649,7 @@
               (:reduce-page)
                 assoc store :router $ rest $ :router store
               (:hydrate-storage data) data
-          :examples $ []
           :schema $ quote $ Fn Store Action String Number (-> Store)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
-          :require $ app.schema :refer $ Store Action
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater $ :require
+          app.schema :refer $ Store Action

@@ -3,8 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :modules $ [] |respo.calcit/ |respo-ui.calcit/ |reel.calcit/ |respo-feather.calcit/ |js-ffi/
+    {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :browser)
+      :modules $ []
       :type-slots $ {} $ :dispatch-op 'app.schema/Action
   :files $ {}
     'app.browser $ %{} 'FileEntry
@@ -172,8 +172,8 @@
                           comp-icon :x
                             {}
                               :color $ hsl 0 0 0
-                              :font-size 20
-                              :cursor :pointer
+                              :size 20
+                              :style $ {} $ :cursor :pointer
                             fn (e d!)
                               fn-type $ Fn respo.schema/RespoEvent
                                 Fn app.schema/Action (-> Unit) (:features :io :state)

@@ -137,6 +137,7 @@
               Fn app.schema/Action $ -> Unit
               -> Unit
             -> Component
+            :features :io
         'comp-card $ %{} 'CodeEntry
           :code $ quote $ defn comp-card (idx key on-open on-close)
             decorate-defcomp
@@ -405,6 +406,7 @@
               Fn app.schema/Action $ -> Unit
               -> Unit
             -> respo.schema/Element
+            :features :io
         'style-container $ %{} 'CodeEntry
           :code $ quote $ defstyle style-container
             {} $ |$0 $ .merge styles/base styles/fullscreen

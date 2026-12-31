@@ -205,6 +205,7 @@
               -> Unit
               :features :io :state
             -> Component
+            :features :io :state
         'comp-cards $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-cards (router on-open on-close)
             keyed->
@@ -228,6 +229,7 @@
               -> Unit
               :features :io :state
             -> Component
+            :features :io :state
         'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel on-control!)
             let
@@ -263,7 +265,7 @@
           :schema $ quote $ Fn (reel.typed/State app.schema/Action app.schema/Store)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> Component
-            :features :state
+            :features :io :state
         'comp-empty $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-empty (visible? on-home)
             div
@@ -284,6 +286,7 @@
               Fn app.schema/Action $ -> Unit
               -> Unit
             -> Component
+            :features :io :state
         'css-avatar $ %{} 'CodeEntry
           :code $ quote $ defstyle css-avatar
             {}
@@ -476,7 +479,7 @@
                   expect-number |Date.now $ js/Date.now
           :schema $ quote $ Fn schema/ResolvedAction
             -> $ reel.typed/State schema/Action schema/Store
-            :features :js-ffi :state
+            :features :io :js-ffi :state
         'on-control! $ %{} 'CodeEntry
           :code $ quote $ defn on-control! (control)
             reset! *reel $ next-reel control
